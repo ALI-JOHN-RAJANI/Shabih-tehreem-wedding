@@ -977,11 +977,12 @@
 
     .quran-verse-arabic {
       font-family: var(--font-arabic);
-      font-size: 13.5px;
+      font-size: 11.5px;
       line-height: 1.65;
       color: var(--bronze);
       max-width: 224px;
       margin: 0 auto;
+      margin-top: 10px;
       direction: rtl;
       opacity: 0;
       transform: translate3d(0, 8px, 0);
@@ -1058,13 +1059,14 @@
       align-items: center;
       width: 100%;
       gap: 4px;
+
     }
 
-    /* Calligraphic smooth silk-ink name reveal */
+    /* Highlighted Display Typography (Single Unified Upright Serif) */
     .couple-name {
       font-family: var(--font-display);
       font-style: italic;
-      font-size: clamp(24px, 6.3vw, 29px);
+      font-size: clamp(25px, 6.5vw, 30px);
       font-weight: 600;
       line-height: 1.12;
       color: var(--gold-deep);
@@ -1106,9 +1108,12 @@
       justify-content: center;
       gap: 12px;
       width: 136px;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 18px;
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--gold);
       margin: 6px 0;
       opacity: 0;
@@ -1205,12 +1210,12 @@
     }
 
     .hero-venue-tag {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--gold-deep);
     }
 
     .scroll-cue {
@@ -1307,8 +1312,8 @@
 
     .grandparents-names {
       font-family: var(--font-display);
-      font-variant: small-caps;
-      font-size: 21px;
+      font-style: italic;
+      font-size: 22px;
       font-weight: 600;
       color: var(--gold-deep);
       margin: 0 0 10px;
@@ -1343,7 +1348,8 @@
     .tribute-quote {
       font-family: var(--font-display);
       font-style: italic;
-      font-size: 20px;
+      font-weight: 500;
+      font-size: 17px;
       line-height: 1.5;
       color: var(--ink);
       margin: 0;
@@ -1511,10 +1517,19 @@
 
     .save-date-venue {
       font-family: var(--font-display);
-      font-size: 22px;
-      font-style: italic;
-      color: var(--gold);
+      font-size: 23px;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--gold-deep);
       margin: 6px 0 0;
+    }
+
+    .save-date-hall {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--bronze);
+      margin: 2px 0 0;
     }
 
     .scroll-bottom-roll {
@@ -1812,6 +1827,15 @@
       line-height: 1.6;
       color: var(--ink);
       margin: 1px 0;
+    }
+
+    .card-venue-highlight {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      line-height: 1.35;
+      margin: 2px 0;
     }
 
     .card-meta-row strong {
@@ -2244,7 +2268,8 @@
 
     .closing-families {
       font-family: var(--font-display);
-      font-style: italic;
+      font-style: normal;
+      font-weight: 600;
       font-size: 20px;
       color: var(--gold);
       margin: 0;
@@ -2385,7 +2410,7 @@
               <img id="hero-crest-img" alt="S &amp; T Seal" />
             </div>
             <div class="hero-venue-tag" style="font-size:12.5px; letter-spacing:0.2em; color:var(--gold-deep);">
-              Cordially Invited</div>
+            </div>
           </div>
         </div>
 
@@ -2452,7 +2477,7 @@
               <h3 id="std-date" class="save-date-big" style="font-size:25px; margin-bottom:4px;">December 26, 2026</h3>
               <p id="std-time" class="save-date-meta">Saturday · Gathering 8:00 PM</p>
               <p id="std-venue" class="save-date-venue">Sunset Club DHA</p>
-              <p id="std-hall" style="font-family:var(--font-body); font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--bronze); margin:3px 0 0;">Marigold + Gardeneria Hall</p>
+              <p id="std-hall" class="save-date-hall">Marigold + Gardeneria Hall</p>
             </div>
           </div>
 
@@ -2481,9 +2506,10 @@
           <span class="cd-num" id="cd-sec">00</span>s
         </div>
 
-        <button id="add-calendar-btn" class="btn-primary reveal-text reveal-delay-1" type="button">
+        <a id="add-calendar-btn" class="btn-primary reveal-text reveal-delay-1" href="#" target="_blank"
+          rel="noopener noreferrer">
           Add to Calendar
-        </button>
+        </a>
       </section>
 
       <!-- 4. SHALIMA RECEPTION — SINGLE EVENT SHOWCASE & SCHEDULE -->
@@ -2506,9 +2532,11 @@
             </div>
             <div class="card-body">
               <h3 class="card-fn-name">Shalima</h3>
-              <p class="card-meta-row"><strong>Date</strong> Saturday, December 26, 2026</p>
-              <p class="card-meta-row"><strong>Venue</strong> Sunset Club DHA</p>
-              <p class="card-meta-row" style="color:var(--gold-deep); font-weight:700; font-size:12px; letter-spacing:0.04em;">Marigold + Gardeneria Hall</p>
+              <p class="card-meta-row"><strong>Date</strong> <span class="card-venue-highlight">Saturday, December 26,
+                  2026</span></p>
+              <p class="card-meta-row"><strong>Venue</strong> <span class="card-venue-highlight">Sunset Club DHA</span>
+              </p>
+              <p class="card-venue-highlight">Marigold + Gardeneria Hall</p>
 
               <div class="programme-strip" aria-label="Evening Programme">
                 <div class="prog-item">
@@ -2580,7 +2608,8 @@
         <a id="map-card-link" class="map-card reveal-text reveal-delay-2"
           href="https://maps.app.goo.gl/h8DS5owee5Vb7dzC7?g_st=iw" target="_blank" rel="noopener noreferrer">
           <div class="map-svg-wrap">
-            <img id="arabesque-map-img" class="map-bg-img" alt="Illustrated map to Sunset Club DHA — Marigold + Gardeneria Hall" />
+            <img id="arabesque-map-img" class="map-bg-img"
+              alt="Illustrated map to Sunset Club DHA — Marigold + Gardeneria Hall" />
             <svg class="map-route-overlay" viewBox="0 0 400 275" preserveAspectRatio="none" aria-hidden="true">
               <path class="route-path-glow" d="M 48 228 C 110 212, 128 148, 198 144 C 266 140, 286 92, 332 68" />
               <path class="route-path-draw" d="M 48 228 C 110 212, 128 148, 198 144 C 266 140, 286 92, 332 68" />
@@ -2778,7 +2807,7 @@
           <rect x="26" y="26" width="68" height="68" rx="4" transform="rotate(45 60 60)" fill="none" stroke="url(#gGold)" stroke-width="2"/>
           <circle cx="60" cy="60" r="26" fill="rgba(176,132,50,0.08)" stroke="#7f5a18" stroke-width="1.3"/>
           <path d="M55 24 A6 6 0 1 0 65 24 A4.8 4.8 0 1 1 55 24 Z" fill="url(#gGold)"/>
-          <text x="60" y="66" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="20" fill="#5a4014">S &amp; T</text>
+          <text x="60" y="66" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="20" fill="#5a4014">S &amp; T</text>
           <circle cx="60" cy="40" r="2" fill="url(#gGold)"/>
           <circle cx="60" cy="80" r="2" fill="url(#gGold)"/>
         </svg>
@@ -3333,35 +3362,18 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      document.getElementById('add-calendar-btn').addEventListener('click', () => {
-        const start = new Date(INVITE_CONFIG.weddingDateISO);
-        const end = new Date(start.getTime() + INVITE_CONFIG.weddingDurationHours * 3600000);
-        const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        const ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Shalima Reception//EN',
-          'BEGIN:VEVENT',
-          'UID:shalima-shabih-tehreem-2026@invite',
-          `DTSTAMP:${fmt(new Date())}`,
-          `DTSTART:${fmt(start)}`,
-          `DTEND:${fmt(end)}`,
-          `SUMMARY:Shalima Reception — ${INVITE_CONFIG.groom.name} & ${INVITE_CONFIG.bride.name}`,
-          `LOCATION:${INVITE_CONFIG.venueAddress} (${INVITE_CONFIG.mapsUrl})`,
-          `DESCRIPTION:Gathering 8:00 PM, Hadis-e-Kisa 8:30 PM, Dinner to follow at ${INVITE_CONFIG.venueAddress}.`,
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Shabih-Tehreem-Shalima.ics';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      // Direct Google Calendar event creation link
+      const start = new Date(INVITE_CONFIG.weddingDateISO);
+      const end = new Date(start.getTime() + INVITE_CONFIG.weddingDurationHours * 3600000);
+      const fmtCal = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const gcalParams = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: `Shalima Reception — ${INVITE_CONFIG.groom.name} & ${INVITE_CONFIG.bride.name}`,
+        dates: `${fmtCal(start)}/${fmtCal(end)}`,
+        location: `${INVITE_CONFIG.venueName}, ${INVITE_CONFIG.venueHall}`,
+        details: `Gathering: 8:00 PM | Hadis-e-Kisa: 8:30 PM | Dinner to follow.\nVenue Directions: ${INVITE_CONFIG.mapsUrl}`
       });
+      document.getElementById('add-calendar-btn').href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
 
       return { openScroll };
     }
