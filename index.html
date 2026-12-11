@@ -2274,6 +2274,46 @@
       color: var(--gold);
       margin: 0;
     }
+
+    .swipe-track {
+      position: relative;
+      width: 18px;
+      height: 34px;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+    }
+
+    .swipe-dot {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-deep);
+      animation: swipeUp 2.2s ease-in-out infinite;
+    }
+
+    @keyframes swipeUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      75% {
+        transform: translateY(-17px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-19px);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 
@@ -2414,12 +2454,11 @@
           </div>
         </div>
 
-        <a id="scroll-cue" class="scroll-cue" href="#tribute" aria-label="Scroll to read more">
-          <span>Scroll</span>
-          <svg class="scroll-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
+        <a id="scroll-cue" class="scroll-cue" href="#tribute" aria-label="Swipe up to read more">
+          <div class="swipe-track">
+            <div class="swipe-dot"></div>
+          </div>
+          <span>Swipe up</span>
         </a>
       </section>
 
@@ -2689,7 +2728,8 @@
       venueAddress: 'Sunset Club DHA — Marigold + Gardeneria Hall',
       mapsUrl: 'https://maps.app.goo.gl/h8DS5owee5Vb7dzC7?g_st=iw',
       music: {
-        mp3Url: '',
+        mp3Url: 'song.mp3',
+        startAt: 100,
         youtubeUrl: '',
         youtubeLabel: 'Our Song'
       }
@@ -3083,17 +3123,33 @@
         }
       }
 
+      let fadeTimer = null;
+
       function fadeInMp3() {
-        htmlAudio.src = INVITE_CONFIG.music.mp3Url;
+        const { mp3Url, startAt } = INVITE_CONFIG.music;
+        const MAX_VOLUME = 0.25;  // 0 to 1, lower is softer
+        const DELAY = 1200;       // quiet pause after the tap (ms)
+        const FADE = 5000;        // time to reach full volume (ms)
+
+        if (!htmlAudio.getAttribute('src')) {
+          htmlAudio.loop = false;
+          htmlAudio.src = `${mp3Url}#t=${startAt}`;
+          htmlAudio.addEventListener('ended', () => {
+            htmlAudio.currentTime = startAt;
+            htmlAudio.play();
+          });
+        }
+
+        clearInterval(fadeTimer);
         htmlAudio.volume = 0;
-        const p = htmlAudio.play();
-        if (p && p.catch) p.catch(() => { });
-        let vol = 0;
-        const fade = setInterval(() => {
-          vol = Math.min(0.45, vol + 0.03);
-          htmlAudio.volume = vol;
-          if (vol >= 0.45 || !isPlaying) clearInterval(fade);
-        }, 120);
+        htmlAudio.play().catch(() => { });
+
+        const begin = Date.now();
+        fadeTimer = setInterval(() => {
+          const progress = Math.max(0, Math.min(1, (Date.now() - begin - DELAY) / FADE));
+          htmlAudio.volume = MAX_VOLUME * progress * progress;  // gentle rise
+          if (progress === 1) clearInterval(fadeTimer);
+        }, 50);
       }
 
       function start() {
