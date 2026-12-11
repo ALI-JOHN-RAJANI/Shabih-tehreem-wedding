@@ -3125,13 +3125,19 @@
 
       let fadeTimer = null;
 
-      function fadeInMp3() {
-        const { mp3Url, startAt } = INVITE_CONFIG.music;
-        const MAX_VOLUME = 0.05;  // 0 to 1, lower is softer
-        const DELAY = 1200;       // quiet pause after the tap (ms)
-        const FADE = 5000;        // time to reach full volume (ms)
+      let songGain = null;
 
-        if (!htmlAudio.getAttribute('src')) {
+      function fadeInMp3() {
+        const VOLUME = 0.10;  // total volume: 0.05 very soft, 0.2 louder
+        const { mp3Url, startAt = 0 } = INVITE_CONFIG.music;
+
+        if (!songGain) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          songGain = audioCtx.createGain();
+          audioCtx.createMediaElementSource(htmlAudio).connect(songGain);
+          songGain.connect(audioCtx.destination);
+
           htmlAudio.loop = false;
           htmlAudio.src = `${mp3Url}#t=${startAt}`;
           htmlAudio.addEventListener('ended', () => {
@@ -3140,16 +3146,13 @@
           });
         }
 
-        clearInterval(fadeTimer);
-        htmlAudio.volume = 0;
+        audioCtx.resume();
+        const now = audioCtx.currentTime;
+        songGain.gain.cancelScheduledValues(now);
+        songGain.gain.setValueAtTime(0, now);
+        songGain.gain.setValueAtTime(0, now + 1.2);                  // quiet pause
+        songGain.gain.linearRampToValueAtTime(VOLUME, now + 6.2);    // fade in
         htmlAudio.play().catch(() => { });
-
-        const begin = Date.now();
-        fadeTimer = setInterval(() => {
-          const progress = Math.max(0, Math.min(1, (Date.now() - begin - DELAY) / FADE));
-          htmlAudio.volume = MAX_VOLUME * progress * progress;  // gentle rise
-          if (progress === 1) clearInterval(fadeTimer);
-        }, 50);
       }
 
       function start() {
